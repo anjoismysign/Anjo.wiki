@@ -9,7 +9,7 @@ public class Person implements Crudable {
     private final int covidVaccines;
     private final UUID uuid;
 
-    public static Person build() {
+    public static Person build(String id) {
         AnjoPane pane = AnjoPane.build(Arrays.asList(new AnjoTextField("First name"),
                 new AnjoTextField("Last name"),
                 new AnjoComboBox("Gender", new JComboBox<>(new String[]{"MALE", "FEMALE", "OTHER"})),
@@ -31,15 +31,15 @@ public class Person implements Crudable {
         int covidVaccines = vaccinesResult.value();
         if (covidVaccines < 0)
             covidVaccines = 0;
-        return new Person(gender, firstName, lastName, covidVaccines);
+        return new Person(gender, firstName, lastName, covidVaccines, id);
     }
 
-    private Person(byte gender, String firstName, String lastName, int covidVaccines) {
+    private Person(byte gender, String firstName, String lastName, int covidVaccines, String id) {
         this.gender = gender;
         this.firstName = firstName;
         this.lastName = lastName;
         this.covidVaccines = covidVaccines;
-        this.uuid = UUID.randomUUID();
+        this.uuid = UUID.fromString(id);
     }
 
     public byte getGender() {
