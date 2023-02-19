@@ -22,3 +22,22 @@ AnjoPane form = AnjoPane.build("VERIFIER", OptionType.OK_CANCEL, AnjoTextField.b
 *  used whenever retrieving their input.
 */
 ```
+
+In this previous example, I made use fo OK_CANCEL, which has CANCEL button.
+I should check if user canceled and then gather the input!
+
+```
+AnjoPane form = AnjoPane.build("VERIFIER", OptionType.OK_CANCEL, AnjoTextField.build("Full name"),
+                               AnjoComboBox.build("Type",new String[]{"TEACHER", "STUDENT"}),
+                               AnjoTextField.build("ID"));
+
+boolean continue = form.saidYes(); //Not only checks for 'YES' but for 'OK' as well.
+if (!continue)
+    return;
+//As I said earlier, we need to remember the insertion order of components. Index starts at 0.
+String fullName = form.getTextField(0);
+String type = form.getComboBoxText(1);
+String id = form.getTextField(2);
+
+//object initialization logic
+```
