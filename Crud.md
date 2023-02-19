@@ -92,7 +92,7 @@ public class HelloCrud {
 
     public static void main(String[] args) {
         SQLCrudManager<Person> manager = CrudManagerBuilder.SQLITE("people", new File(System.getProperty("user.home"), "Desktop"),
-                "data", "ID", 36, "PERSON", Person::build, null);
+                "data", "ID", 36, "PERSON", Person::build, null); //providing a null Logger will disable logging actions
         Person person = manager.createAndRegister();
         //manager.update(person, 0);
         manager.update(person); // By not providing 'version' parameter, will default it to '0'
