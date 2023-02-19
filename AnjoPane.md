@@ -41,3 +41,7 @@ String id = form.getTextField(2);
 
 //object initialization logic
 ```
+
+You can also add an image after the OptionType and before the components parameter.
+The image will be used as icon. If not provided, no icon will be used.
+Need to say that it still looks neat without icon 🦾
