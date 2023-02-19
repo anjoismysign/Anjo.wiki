@@ -95,7 +95,7 @@ public class HelloCrud {
                 "data", "ID", 36, "PERSON", Person::build, null);
         Person person = manager.createAndRegister();
         //manager.update(person, 0);
-        manager.update(person); // Setting no version will default it to '0'
+        manager.update(person); // By not providing 'version' parameter, will default it to '0'
         List<String> identifications = new ArrayList<>();
         manager.forEachRecord(record -> identifications.add(record.getIdentification()));
         String first = identifications.get(0);
