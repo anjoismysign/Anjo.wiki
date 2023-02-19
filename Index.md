@@ -1,4 +1,4 @@
-AnjoPane (more advanced forms compared to JOptionPane).
+AnjoPane (more advanced forms compared to JOptionPane)
 (https://github.com/anjoismysign/Anjo/wiki/AnjoPane)
 
 Crud (your CRUD helper)
